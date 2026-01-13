@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>chat bot</title>
+</head>
+<body>
+<h2>ASK ANYTHING</h2>
+<input type="text" id="que" placeholder="ask a question">
+<button onclick="ask_llm()">upload</button>
+
+<h3 id="response">response</h3>
+<script>
+    async function ask_llm(){
+    let que=document.getElementById("que").value;
+    let response=await fetch(`/llm?que=${que}`);
+    let data=await response.json();
+    document.getElementById("response").innerText=
+        "response:"+data.response
+    }
+    
+</script>
+
+</body>
+</html>
